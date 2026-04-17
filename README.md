@@ -1,59 +1,125 @@
-# NgrxTodo
+# NgRx To-do Feature
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Projeto desenvolvido com Angular e NgRx para demonstrar o gerenciamento de estado utilizando boas práticas modernas, incluindo Actions, Reducers, Selectors e Effects.
 
-## Development server
+---
 
-To start a local development server, run:
+## Objetivo
+
+Implementar uma feature de lista de tarefas (To-do) utilizando NgRx, seguindo padrões recomendados para aplicações escaláveis e de fácil manutenção.
+
+---
+
+## Conceitos aplicados
+
+* Gerenciamento de estado com NgRx
+* Arquitetura baseada em Flux
+* Separação de responsabilidades
+* Programação reativa com RxJS
+* Componentes standalone (Angular moderno)
+
+---
+
+## Funcionalidades
+
+* ✅ Carregar lista de tarefas (mock)
+* ✅ Marcar/desmarcar tarefas como concluídas
+* ✅ Filtrar tarefas pendentes
+* ✅ Estado global centralizado
+* ✅ Tratamento de loading e erro
+
+---
+
+## Estrutura da aplicação
+
+```
+src/app/todo/
+│
+├── todo.actions.ts     # Ações da aplicação
+├── todo.reducer.ts     # Estado e reducer
+├── todo.selectors.ts   # Seletores de estado
+├── todo.effects.ts     # Efeitos assíncronos
+├── todo.model.ts       # Interface da tarefa
+├── todo.service.ts     # Mock de API
+```
+
+---
+
+## Fluxo do NgRx
+
+1. O componente dispara uma action (`loadTodos`)
+2. O Effect intercepta a action
+3. O Effect chama o serviço (simulação de API)
+4. Retorna sucesso ou erro
+5. O Reducer atualiza o estado
+6. O componente consome os dados via Selectors
+
+---
+
+## Tecnologias utilizadas
+
+* Angular (Standalone API)
+* NgRx (Store + Effects)
+* RxJS
+* TypeScript
+
+---
+
+## Como executar o projeto
 
 ```bash
+# Clonar o repositório
+git clone https://github.com/SEU-USUARIO/ngrx-todo.git
+
+# Entrar na pasta
+cd ngrx-todo
+
+# Instalar dependências
+npm install
+
+# Rodar o projeto
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Acesse:
+👉 http://localhost:4200
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Exemplo de uso
 
-```bash
-ng generate component component-name
-```
+* Clique em **Carregar Todos** para buscar as tarefas
+* Clique em ✔️ para marcar como concluída
+* Use **Mostrar Pendentes** para filtrar tarefas não concluídas
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Decisões técnicas
 
-## Building
+* Uso de `createReducer` para garantir imutabilidade
+* Uso de `createSelector` para evitar lógica no componente
+* Uso de `Effects` para isolar efeitos colaterais
+* Uso de `AsyncPipe` para evitar subscriptions manuais
+* Uso de `inject()` para compatibilidade com Angular moderno
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## Possíveis melhorias
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+* Adicionar persistência (API real)
+* Implementar criação e remoção de tarefas
+* Adicionar loading spinner
+* Testes unitários com Jasmine/Karma
+* Utilizar Entity Adapter do NgRx
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Autor
 
-```bash
-ng test
-```
+Desenvolvido por **Lenon Moralli Lacerda**
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 📌 Observação
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Este projeto foi desenvolvido como parte de um teste técnico, com foco em demonstrar domínio de gerenciamento de estado com NgRx e boas práticas no Angular.
